@@ -22,9 +22,9 @@ import { AuthModule } from './auth/auth.module';
         type: 'postgres',
         host: config.get<string>('DATABASE_HOST'),
         port: config.get<number>('DATABASE_PORT'),
-        username: config.get<string>('postgres'),
-        password: config.get<string>('postgres'),
-        database: config.get<string>('booking_db'),
+        username: config.get<string>('DATABASE_USER'),
+        password: config.get<string>('DATABASE_PASSWORD'),
+        database: config.get<string>('DATABASE_NAME'),
         autoLoadEntities: true,
         synchronize: true,
       })

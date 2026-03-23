@@ -1,16 +1,120 @@
+version: "3.9"
+
 services:
+  # ─── Database ────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
+    container_name: booking_postgres
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: booking_db
-    ports: ["5432:5432"]
-    volumes: ["pgdata:/var/lib/postgresql/data"]
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d booking_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # ─── Cache ───────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    ports: ["6379:6379"]
+    container_name: booking_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend (NestJS) ────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend        # lên một cấp rồi vào backend/
+      dockerfile: Dockerfile
+      target: development
+    container_name: booking_backend
+    restart: unless-stopped
+    env_file: ../backend/.env
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/booking_db
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+    ports:
+      - "3000:3000"
+      - "9229:9229"              # Node inspector (debug)
+    volumes:
+      - ../backend:/app
+      - /app/node_modules        # giữ node_modules của container
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ─── Frontend ────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ../frontend       # lên một cấp rồi vào frontend/
+      dockerfile: Dockerfile
+      target: development
+    container_name: booking_frontend
+    restart: unless-stopped
+    env_file: ../frontend/.env
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ─── Nginx ───────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: booking_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
 
 volumes:
   pgdata:
+  redisdata:
+
+networks:
+  default:
+    name: booking_network
