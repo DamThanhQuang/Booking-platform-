@@ -216,23 +216,23 @@ export class Room {
   @Column({ nullable: true })
   hostId: string;
 
-  @ManyToOne(() => User, (user) => user.rooms, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'hostId' })
-  host: User;
+  // @ManyToOne(() => User, (user) => user.rooms, { onDelete: 'SET NULL' })
+  // @JoinColumn({ name: 'hostId' })
+  // host: User;
 
-  @CreateDateColumn()
-  createdAt: Date;
+  // @CreateDateColumn()
+  // createdAt: Date;
 
-  @UpdateDateColumn()
-  updatedAt: Date;
+  // @UpdateDateColumn()
+  // updatedAt: Date;
 
-  // Relations
-  @OneToMany(() => Booking, (booking) => booking.room)
-  bookings: Booking[];
+  // // Relations
+  // @OneToMany(() => Booking, (booking) => booking.room)
+  // bookings: Booking[];
 
-  @OneToMany(() => Review, (review) => review.room)
-  reviews: Review[];
+  // @OneToMany(() => Review, (review) => review.room)
+  // reviews: Review[];
 
-  @OneToMany(() => Wishlist, (wishlist) => wishlist.room)
-  wishlists: Wishlist[];
+  // @OneToMany(() => Wishlist, (wishlist) => wishlist.room)
+  // wishlists: Wishlist[];
 }

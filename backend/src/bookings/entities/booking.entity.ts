@@ -52,16 +52,16 @@ export class Booking {
   @Column({ nullable: true })
   guestId: string;
 
-  @ManyToOne(() => User, (user) => user.bookings, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'guestId' })
-  guest: User;
+  // @ManyToOne(() => User, (user) => user.bookings, { onDelete: 'SET NULL' })
+  // @JoinColumn({ name: 'guestId' })
+  // guest: User;
 
-  @Column({ nullable: true })
-  roomId: string;
+  // @Column({ nullable: true })
+  // roomId: string;
 
-  @ManyToOne(() => Room, (room) => room.bookings, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'roomId' })
-  room: Room;
+  // @ManyToOne(() => Room, (room) => room.bookings, { onDelete: 'SET NULL' })
+  // @JoinColumn({ name: 'roomId' })
+  // room: Room;
 
   // Dates
   @Column({ type: 'date' })

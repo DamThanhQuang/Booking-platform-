@@ -30,25 +30,25 @@ export class Review {
   @Column({ nullable: true })
   reviewerId: string;
 
-  @ManyToOne(() => User, (user) => user.reviews, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'reviewerId' })
-  reviewer: User;
+  // @ManyToOne(() => User, (user) => user.reviews, { onDelete: 'SET NULL' })
+  // @JoinColumn({ name: 'reviewerId' })
+  // reviewer: User;
 
-  // ID phòng được review
-  @Column({ nullable: true })
-  roomId: string;
+  // // ID phòng được review
+  // @Column({ nullable: true })
+  // roomId: string;
 
-  @ManyToOne(() => Room, (room) => room.reviews, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'roomId' })
-  room: Room;
+  // @ManyToOne(() => Room, (room) => room.reviews, { onDelete: 'SET NULL' })
+  // @JoinColumn({ name: 'roomId' })
+  // room: Room;
 
-  // Booking liên quan (chỉ user đã booking mới review)
-  @Column({ nullable: true })
-  bookingId: string;
+  // // Booking liên quan (chỉ user đã booking mới review)
+  // @Column({ nullable: true })
+  // bookingId: string;
 
-  @ManyToOne(() => Booking, { onDelete: 'SET NULL', nullable: true })
-  @JoinColumn({ name: 'bookingId' })
-  booking: Booking;
+  // @ManyToOne(() => Booking, { onDelete: 'SET NULL', nullable: true })
+  // @JoinColumn({ name: 'bookingId' })
+  // booking: Booking;
 
   // ===== Rating =====
 

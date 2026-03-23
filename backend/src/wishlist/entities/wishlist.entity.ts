@@ -26,17 +26,17 @@ export class Wishlist {
   @Column()
   userId: string;
 
-  @ManyToOne(() => User, (user) => user.wishlists, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'userId' })
-  user: User;
+  // @ManyToOne(() => User, (user) => user.wishlists, { onDelete: 'CASCADE' })
+  // @JoinColumn({ name: 'userId' })
+  // user: User;
 
-  // ID phòng
-  @Column()
-  roomId: string;
+  // // ID phòng
+  // @Column()
+  // roomId: string;
 
-  @ManyToOne(() => Room, (room) => room.wishlists, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'roomId' })
-  room: Room;
+  // @ManyToOne(() => Room, (room) => room.wishlists, { onDelete: 'CASCADE' })
+  // @JoinColumn({ name: 'roomId' })
+  // room: Room;
 
   /**
    * Tên bộ sưu tập (collection)

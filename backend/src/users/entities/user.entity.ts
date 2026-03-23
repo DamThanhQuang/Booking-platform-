@@ -66,6 +66,9 @@ export class User {
         promotions: boolean
     }
 
+    @Column({type: 'varchar', nullable: true, select: false })
+    refreshToken: string | null;
+
     @CreateDateColumn()
     createdAt: Date;
 
@@ -73,15 +76,15 @@ export class User {
     updatedAt: Date;
 
     // Relations
-    @OneToMany(() => Room, (room) => room.host)
-    rooms: Room[];
+    // @OneToMany(() => Room, (room) => room.host)
+    // rooms: Room[];
     
-    @OneToMany(() => Booking, (booking) => booking.guest)
-    bookings: Booking[];
+    // @OneToMany(() => Booking, (booking) => booking.guest)
+    // bookings: Booking[];
     
-    @OneToMany(() => Review, (review) => review.reviewer)
-    reviews: Review[];
+    // @OneToMany(() => Review, (review) => review.reviewer)
+    // reviews: Review[];
     
-    @OneToMany(() => Wishlist, (wishlist) => wishlist.user)
-    wishlists: Wishlist[];
+    // @OneToMany(() => Wishlist, (wishlist) => wishlist.user)
+    // wishlists: Wishlist[];
 }
